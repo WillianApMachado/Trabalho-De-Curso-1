@@ -1,0 +1,39 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="auth-wrap">
+    <div class="auth-card">
+        <h2>// Criar conta</h2>
+        <p class="sub">Monitore sua cidade e reporte irregularidades</p>
+        <div class="field">
+            <label>NOME COMPLETO</label>
+            <input type="text" placeholder="João da Silva"/>
+        </div>
+        <div class="field">
+            <label>EMAIL</label>
+            <input type="email" placeholder="seu@email.com"/>
+        </div>
+        <div class="field">
+            <label>BAIRRO</label>
+            <input type="text" placeholder="Centro, Vila Madalena..."/>
+        </div>
+        <div class="field">
+            <label>PERFIL</label>
+            <select>
+                <option>Cidadão</option>
+                <option>Auditor</option>
+                <option>Administrador</option>
+            </select>
+        </div>
+        <div class="field">
+            <label>SENHA</label>
+            <input type="password" placeholder="Mínimo 8 caracteres"/>
+        </div>
+        <button class="btn-full" onclick="mostrarToast('Conta criada com sucesso!')">Criar conta</button>
+        <div class="auth-switch">
+            Já tem conta? <a href="{% url 'login' %}">Fazer login</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

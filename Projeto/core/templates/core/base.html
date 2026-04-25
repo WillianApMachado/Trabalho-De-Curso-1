@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>RSU Smart City - Portal de Governança</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+    <nav id="main-nav">
+        <div class="nav-logo"><a href="{% url 'home' %}" style="text-decoration: none; color: inherit;">RSU<span>/</span>SMART</a></div>
+        <div class="nav-links">
+            <a href="{% url 'home' %}" class="nav-btn">Início</a>
+            <a href="{% url 'mapa' %}" class="nav-btn">Mapa ao Vivo</a>
+            <a href="{% url 'status' %}" class="nav-btn">Status</a>
+            <a href="{% url 'ocorrencias' %}" class="nav-btn">Ocorrências</a>
+        </div>
+        <div class="nav-auth">
+            <a href="{% url 'login' %}" class="btn-login" style="text-decoration:none;">Entrar</a>
+            <a href="{% url 'cadastro' %}" class="btn-register" style="text-decoration:none;">Cadastrar</a>
+        </div>
+    </nav>
+
+    <main id="content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="{% static 'js/utils.js' %}"></script>
+    <script src="{% static 'js/api.js' %}"></script>
+    <script src="{% static 'js/auth.js' %}"></script>
+    <script src="{% static 'js/status.js' %}"></script>
+    <script src="{% static 'js/mapa.js' %}"></script>
+    <script src="{% static 'js/ocorrencias.js' %}"></script>
+
+    {% block scripts %}
+    {% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="page-inner">
+    <div class="page-header">
+        <h2>// Status por Bairro</h2>
+        <p>Consulte o Indicador de Conformidade Operacional (ICO) real do PostgreSQL</p>
+    </div>
+
+    <div class="search-bar">
+        <input type="text" id="search-bairro" placeholder="Digite o nome do bairro (ex: Francisco Morato)..." onkeydown="if(event.key==='Enter')buscarBairro()">
+        <button class="btn-search" onclick="buscarBairro()">Consultar</button>
+    </div>
+
+    <div class="result-card" id="result-card">
+        <div class="result-header">
+            <div class="result-bairro" id="res-nome"></div>
+            <div class="badge" id="res-badge"></div>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:1rem;font-family:var(--mono)" id="res-periodo"></div>
+
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px">INDICADOR DE CONFORMIDADE OPERACIONAL (ICO)</div>
+        <div class="ico-row">
+            <div class="ico-bar-wrap"><div class="ico-bar" id="res-bar"></div></div>
+            <div class="ico-val" id="res-val"></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem;margin-bottom:1.5rem">
+            <div style="background:var(--bg3);border-radius:8px;padding:1rem;text-align:center">
+                <div style="font-family:var(--mono);font-size:1.4rem;color:var(--accent)" id="res-total"></div>
+                <div style="font-size:11px;color:var(--muted);margin-top:4px">Total de coletas</div>
+            </div>
+            <div style="background:var(--bg3);border-radius:8px;padding:1rem;text-align:center">
+                <div style="font-family:var(--mono);font-size:1.4rem;color:var(--green)" id="res-conf"></div>
+                <div style="font-size:11px;color:var(--muted);margin-top:4px">Conformes</div>
+            </div>
+            <div style="background:var(--bg3);border-radius:8px;padding:1rem;text-align:center">
+                <div style="font-family:var(--mono);font-size:1.4rem;color:var(--red)" id="res-anom"></div>
+                <div style="font-size:11px;color:var(--muted);margin-top:4px">Com anomalia</div>
+            </div>
+        </div>
+
+        <div style="font-size:12px;color:var(--muted);margin-bottom:0.75rem">ÚLTIMAS COLETAS REAIS</div>
+        <div class="coleta-list" id="res-coletas"></div>
+    </div>
+</div>
+{% endblock %}

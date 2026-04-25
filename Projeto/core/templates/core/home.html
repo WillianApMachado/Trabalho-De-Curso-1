@@ -1,0 +1,53 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-badge">UNIP 2026 · TCC · Ciência da Computação</div>
+    <h1>Fiscalização de<br/><em>Resíduos Sólidos</em><br/>em Tempo Real</h1>
+    <p>Monitoramento inteligente da coleta urbana via IoT e Inteligência Artificial. Transparência total para gestores e cidadãos de Francisco Morato.</p>
+    <div class="hero-cta">
+        <a href="{% url 'mapa' %}" class="btn-primary" style="text-decoration: none;">Ver Mapa ao Vivo</a>
+        <a href="{% url 'status' %}" class="btn-ghost" style="text-decoration: none;">Status por Bairro</a>
+    </div>
+</div>
+
+<div class="stats-bar">
+    <div class="stat-item">
+        <div class="stat-num">81.6M</div>
+        <div class="stat-label">Toneladas geradas no Brasil / ano</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Camadas de arquitetura IoT</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-num">99.5%</div>
+        <div class="stat-label">Disponibilidade alvo do sistema</div>
+    </div>
+</div>
+
+<div class="features">
+    <div class="section-title">// FUNCIONALIDADES</div>
+    <div class="section-h2">Uma plataforma completa de fiscalização</div>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">📡</div>
+            <h3>Telemetria em Tempo Real</h3>
+            <p>Dados de peso e GPS transmitidos via MQTT e processados no InfluxDB.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <h3>IA e Anomalias</h3>
+            <p>Algoritmos de detecção identificam pesagens irregulares automaticamente no PostgreSQL.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Indicador ICO</h3>
+            <p>Transparência total com o Indicador de Conformidade Operacional por região.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

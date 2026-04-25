@@ -1,0 +1,49 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="page-inner">
+  <div class="page-header">
+    <h2>// Mapa de Rastreamento</h2>
+    <p>Posição em tempo real dos veículos de coleta · Francisco Morato / SP</p>
+  </div>
+  
+  <div class="map-controls">
+    <span class="map-tag"><span class="pulse"></span>AO VIVO</span>
+    <span class="map-tag" id="hud-tag-peso">CAM-102 · Aguardando conexão...</span>
+    <span class="map-tag">Atualização: 2.5s</span>
+  </div>
+  
+  <div id="map-leaflet"></div>
+  
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:1.5rem">
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1rem">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:4px;font-family:var(--mono)">VEÍCULO</div>
+      <div style="font-size:1.1rem;font-weight:600">CAM-102</div>
+    </div>
+    
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1rem">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:4px;font-family:var(--mono)">PESO ATUAL</div>
+      <div id="hud-peso" style="font-size:1.1rem;font-weight:600;color:var(--accent)">0.0 kg</div>
+    </div>
+    
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1rem">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:4px;font-family:var(--mono)">OCUPAÇÃO</div>
+      <div id="hud-ocupacao" style="font-size:1.1rem;font-weight:600;color:var(--yellow)">0.0%</div>
+    </div>
+    
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1rem">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:4px;font-family:var(--mono)">STATUS</div>
+      <div style="font-size:1.1rem;font-weight:600;color:var(--green)">Em rota</div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Inicia o mapa automaticamente quando a página carrega
+    window.onload = () => {
+        iniciarMapa();
+    };
+</script>
+{% endblock %}

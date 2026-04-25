@@ -1,0 +1,53 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="page-inner">
+    <div class="page-header">
+        <h2>// Ocorrências</h2>
+        <p>Reporte irregularidades diretamente para o sistema de auditoria</p>
+    </div>
+
+    <div class="ocorrencias-grid">
+
+        <!-- FORMULÁRIO -->
+        <div class="oco-form">
+            <h3>// Nova ocorrência</h3>
+            {% csrf_token %}
+            <div class="field">
+                <label>BAIRRO</label>
+                <input type="text" id="oco-bairro" placeholder="Nome do seu bairro"/>
+            </div>
+            <div class="field">
+                <label>TIPO DE IRREGULARIDADE</label>
+                <select id="oco-tipo">
+                    <option>Caminhão não passou no horário</option>
+                    <option>Lixo não foi coletado</option>
+                    <option>Caminhão passou sem coletar</option>
+                    <option>Comportamento suspeito do veículo</option>
+                    <option>Descarte irregular</option>
+                    <option>Outro</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>DESCRIÇÃO</label>
+                <textarea id="oco-desc" placeholder="Descreva o que você observou com o máximo de detalhes possível..."></textarea>
+            </div>
+            <button class="btn-full" onclick="enviarOcorrencia()">Enviar ocorrência</button>
+        </div>
+
+        <!-- LISTA DE OCORRÊNCIAS -->
+        <div>
+            <div style="font-size:12px;color:var(--muted);font-family:var(--mono);margin-bottom:1rem">// OCORRÊNCIAS RECENTES</div>
+            <div id="oco-list"></div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.onload = () => { carregarOcorrencias(); };
+</script>
+{% endblock %}
